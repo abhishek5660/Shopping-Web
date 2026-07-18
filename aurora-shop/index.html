@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4f46e5">
+<title>Aurora — E-Commerce UI Demo (Portfolio Project)</title>
+<meta name="description" content="A fictional storefront built as a front-end portfolio project. Demonstrates product filtering, cart, checkout and account flows in vanilla HTML, CSS and JavaScript. No real products, orders or payments.">
+<meta name="keywords" content="online shopping, headphones, laptops, smartphones, smartwatch, sneakers, electronics store">
+<link rel="canonical" href="/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aurora — E-Commerce UI Demo (Portfolio Project)">
+<meta property="og:description" content="A fictional storefront demonstrating a full e-commerce front end in vanilla HTML, CSS and JavaScript. Not a real shop.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234f46e5'/%3E%3Cpath d='M50 22l7 19 19 7-19 7-7 19-7-19-19-7 19-7z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+
+<script>
+  /* Apply saved theme before first paint to avoid a flash */
+  (function () {
+    try {
+      var s = JSON.parse(localStorage.getItem("aurora:v1") || "{}");
+      var t = s.theme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Aurora — E-Commerce UI Demo",
+  "description": "A fictional storefront built as a front-end portfolio project. Not a real shop: no products are sold and no payments are processed.",
+  "author": {
+    "@type": "Person",
+    "name": "Abhishek Katoch",
+    "url": "https://github.com/abhishek5660"
+  }
+}
+</script>
+</head>
+
+<body>
+<div class="page-loader" id="pageLoader">
+  <div class="pl-mark">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l1.6 4.6L18 9.2l-4.4 1.6L12 15.4l-1.6-4.6L6 9.2l4.4-1.6z"/>
+      <path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>
+    </svg>
+  </div>
+</div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="siteHeader"></header>
+
+<main id="main">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-slider" id="heroSlider">
+
+          <article class="hero-slide hs-1 active">
+            <div class="hero-copy">
+              <span class="hero-tag"><span class="dot"></span>Festive Week · Ends Sunday</span>
+              <h1>Sound that <em>disappears</em> around you</h1>
+              <p>The Halo Pro brings adaptive noise cancellation and 42 hours of battery to a headphone you can wear all day.</p>
+              <div class="hero-actions">
+                <a class="btn btn-white btn-lg" href="product.html?id=1">Shop Halo Pro</a>
+                <a class="btn btn-outline-white btn-lg" href="products.html?category=audio">Browse audio</a>
+              </div>
+              <div class="hero-stats">
+                <div><strong>42 hrs</strong><span>Battery life</span></div>
+                <div><strong>30%</strong><span>Off this week</span></div>
+                <div><strong>4.7★</strong><span>1,284 reviews</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="hero-slide hs-2">
+            <div class="hero-copy">
+              <span class="hero-tag"><span class="dot"></span>New arrival</span>
+              <h1>Work anywhere. <em>Weigh nothing.</em></h1>
+              <p>Glide Ultra 14 packs a 3K 120 Hz display and 19-hour battery into a 1.19 kg magnesium body.</p>
+              <div class="hero-actions">
+                <a class="btn btn-white btn-lg" href="product.html?id=7">Explore Glide Ultra</a>
+                <a class="btn btn-outline-white btn-lg" href="products.html?category=computers">All computers</a>
+              </div>
+              <div class="hero-stats">
+                <div><strong>1.19 kg</strong><span>Full metal build</span></div>
+                <div><strong>19 hrs</strong><span>Real-world battery</span></div>
+                <div><strong>3K</strong><span>120 Hz display</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="hero-slide hs-3">
+            <div class="hero-copy">
+              <span class="hero-tag"><span class="dot"></span>Limited stock</span>
+              <h1>Up to <em>45% off</em> lifestyle picks</h1>
+              <p>Sneakers, shells, packs and desk essentials — the things you reach for every single day.</p>
+              <div class="hero-actions">
+                <a class="btn btn-white btn-lg" href="products.html?category=lifestyle">Shop lifestyle</a>
+                <a class="btn btn-outline-white btn-lg" href="products.html?sort=discount">See all deals</a>
+              </div>
+              <div class="hero-stats">
+                <div><strong>45%</strong><span>Maximum discount</span></div>
+                <div><strong>30 days</strong><span>Free returns</span></div>
+                <div><strong>4.5★</strong><span>Average rating</span></div>
+              </div>
+            </div>
+          </article>
+
+          <div class="hero-dots" id="heroDots"></div>
+          <div class="hero-arrows">
+            <button id="heroPrev" aria-label="Previous slide">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button id="heroNext" aria-label="Next slide">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <a class="promo-card promo-a" href="products.html?category=wearables">
+            <span class="pt">Wearables</span>
+            <h3>Chrono S3 in titanium</h3>
+            <p>14-day battery, dual-band GPS and a sapphire face.</p>
+            <span class="promo-link">Shop watches
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+          <a class="promo-card promo-b" href="products.html?sort=discount">
+            <span class="pt">Clearance</span>
+            <h3>Under ₹7,999</h3>
+            <p>Everyday upgrades that don't need a big budget.</p>
+            <span class="promo-link">See the picks
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        </aside>
+      </div>
+
+      <div class="trust-strip" id="trustStrip"></div>
+    </div>
+  </section>
+
+  <!-- ===== Categories ===== -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Browse</span>
+          <h2>Shop by category</h2>
+        </div>
+        <a class="link-more" href="products.html">View all products
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== Deal of the day ===== -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="deal-band reveal">
+        <div class="deal-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 13.5h6.5L11 22l9-11.5h-6.5z"/></svg>
+        </div>
+        <div>
+          <h3>Deal of the day</h3>
+          <p>Fresh prices drop every 24 hours. When the timer hits zero, they're gone.</p>
+        </div>
+        <div class="countdown" id="countdown">
+          <div class="cd-cell"><strong data-cd="h">00</strong><span>Hrs</span></div>
+          <div class="cd-cell"><strong data-cd="m">00</strong><span>Min</span></div>
+          <div class="cd-cell"><strong data-cd="s">00</strong><span>Sec</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Trending ===== -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Most wanted</span>
+          <h2>Trending right now</h2>
+          <p>What everyone's adding to their cart this week.</p>
+        </div>
+        <a class="link-more" href="products.html?sort=popular">See all
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="grid-products" id="trendingGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== Editorial ===== -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="editorial">
+        <a class="edit-card edit-1 reveal" href="products.html?category=audio">
+          <h3>Built for the commute, tuned for the studio</h3>
+          <p>Our audio range is voiced in-house and measured against a reference curve — not a marketing brief.</p>
+          <span class="btn btn-white btn-sm" style="align-self:flex-start">Explore audio</span>
+        </a>
+        <a class="edit-card edit-2 reveal" data-d="1" href="products.html?category=computers">
+          <h3>Desks that earn their space</h3>
+          <p>Monitors, keyboards and machines chosen for people who work at them eight hours a day.</p>
+          <span class="btn btn-white btn-sm" style="align-self:flex-start">Explore computers</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Best deals ===== -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Save more</span>
+          <h2>Biggest discounts</h2>
+          <p>The steepest markdowns in the catalogue, updated daily.</p>
+        </div>
+        <a class="link-more" href="products.html?sort=discount">All deals
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="rail" id="dealsRail"></div>
+    </div>
+  </section>
+
+  <!-- ===== New arrivals ===== -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Just landed</span>
+          <h2>New arrivals</h2>
+        </div>
+        <a class="link-more" href="products.html?sort=newest">See what's new
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="grid-products" id="newGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== Recently viewed ===== -->
+  <section class="section-sm hide" id="recentSection">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Pick up where you left off</span>
+          <h2>Recently viewed</h2>
+        </div>
+      </div>
+      <div class="rail" id="recentRail"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="siteFooter"></footer>
+
+<button class="to-top btn btn-primary btn-icon hide" id="toTop" aria-label="Back to top" style="position:fixed;right:22px;bottom:22px;z-index:800">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<script src="assets/data/products.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/home.js"></script>
+</body>
+</html>
